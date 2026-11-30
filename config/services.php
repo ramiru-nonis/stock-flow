@@ -14,6 +14,17 @@ return [
     |
     */
 
+    'exchange_rate' => [
+        // Never hard-code the key. It is sent as a Bearer token (not in the URL)
+        // so that it cannot leak through logged URLs or exception messages.
+        'key' => env('EXCHANGE_RATE_API_KEY'),
+        'base_url' => env('EXCHANGE_RATE_API_URL', 'https://v6.exchangerate-api.com/v6'),
+        'timeout' => 3,          // seconds per attempt
+        'attempts' => 2,         // first try + one retry (network / 5xx only)
+        'cache_hours' => 6,      // how long a fetched rate is considered fresh
+        'failure_cooldown' => 5, // minutes to wait before retrying after a failure
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
